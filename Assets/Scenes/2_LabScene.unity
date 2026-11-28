@@ -5236,6 +5236,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 614680810}
   m_CullTransparentMesh: 1
+--- !u!224 &642102575 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3657139705125664846, guid: 5a5b81ef2a7d41d40b18980159350dd6, type: 3}
+  m_PrefabInstance: {fileID: 3130949162901287665}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &671265740
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5605,7 +5610,6 @@ RectTransform:
   m_Children:
   - {fileID: 3467850370759282093}
   - {fileID: 7256877607274257217}
-  - {fileID: 1450938836667654114}
   m_Father: {fileID: 875893353}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -6697,7 +6701,6 @@ MonoBehaviour:
   pages:
   - {fileID: 3467850370759282094}
   - {fileID: 7256877607274257218}
-  - {fileID: 1450938836667654115}
   previousButton: {fileID: 1235785410}
   nextButton: {fileID: 1414427020}
   indicator: {fileID: 2011587025}
@@ -8685,6 +8688,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Presentation.Lab.GlossaryOverlayController
   openButton: {fileID: 1216890930}
   overlay: {fileID: 3130949162901287680}
+  darkBackground: {fileID: 510068726}
   closeButtons:
   - {fileID: 423868567}
   tabs:
@@ -14986,7 +14990,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 1 / 3
+  m_text: 1 / 2
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 745e9d7dd48726f48bf2a3ad22552048, type: 2}
   m_sharedMaterial: {fileID: -5749240162441900614, guid: 745e9d7dd48726f48bf2a3ad22552048, type: 2}
@@ -15858,7 +15862,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 719427673}
+    m_TransformParent: {fileID: 642102575}
     m_Modifications:
     - target: {fileID: 4777792879181086891, guid: eac1a81d685988448b0ff498a7c02963, type: 3}
       propertyPath: m_Name
@@ -15954,11 +15958,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5725059768443218526, guid: eac1a81d685988448b0ff498a7c02963, type: 3}
   m_PrefabInstance: {fileID: 1450938836667654113}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1450938836667654115 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4777792879181086891, guid: eac1a81d685988448b0ff498a7c02963, type: 3}
-  m_PrefabInstance: {fileID: 1450938836667654113}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3130949162901287665
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15991,7 +15990,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3913571786564731496, guid: 5a5b81ef2a7d41d40b18980159350dd6, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -9.4
+      value: -9.399999
       objectReference: {fileID: 0}
     - target: {fileID: 4292056105987054526, guid: 5a5b81ef2a7d41d40b18980159350dd6, type: 3}
       propertyPath: m_SizeDelta.y
@@ -15999,7 +15998,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4292056105987054526, guid: 5a5b81ef2a7d41d40b18980159350dd6, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -9.4
+      value: -9.399999
       objectReference: {fileID: 0}
     - target: {fileID: 7391229120951486657, guid: 5a5b81ef2a7d41d40b18980159350dd6, type: 3}
       propertyPath: m_text
@@ -16031,7 +16030,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8445711465583629949, guid: 5a5b81ef2a7d41d40b18980159350dd6, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -9.4
+      value: -9.399999
       objectReference: {fileID: 0}
     - target: {fileID: 9095144581006318274, guid: 5a5b81ef2a7d41d40b18980159350dd6, type: 3}
       propertyPath: m_Pivot.x
@@ -16119,6 +16118,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6466271836104420724, guid: 5a5b81ef2a7d41d40b18980159350dd6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 875893353}
+    - targetCorrespondingSourceObject: {fileID: 3657139705125664846, guid: 5a5b81ef2a7d41d40b18980159350dd6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1450938836667654114}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5a5b81ef2a7d41d40b18980159350dd6, type: 3}
 --- !u!224 &3130949162901287666 stripped

@@ -27,6 +27,7 @@ namespace Presentation.Lab
         [Header("Abrir / Fechar")]
         [SerializeField] private Button openButton;
         [SerializeField] private GameObject overlay;
+        [SerializeField] private GameObject darkBackground;
         [Tooltip("Botões que fecham o overlay (fundo escuro, botão X...).")]
         [SerializeField] private Button[] closeButtons;
 
@@ -71,6 +72,7 @@ namespace Presentation.Lab
             if (overlay == null || IsOpen) return;
 
             SfxManager.Instance?.PlayButtonClick();
+            if (darkBackground != null) darkBackground.SetActive(true);
             SelectTab(defaultTabIndex, false);
             OverlayAnimator.Show(overlay);
         }
@@ -80,6 +82,7 @@ namespace Presentation.Lab
             if (!IsOpen) return;
 
             SfxManager.Instance?.PlayButtonClick();
+            if (darkBackground != null) darkBackground.SetActive(false);
             OverlayAnimator.Hide(overlay);
         }
 
