@@ -7,6 +7,8 @@ namespace Domain
         public const int MaximumScore = 100;
         public const int BasePointsPerCorrectAnswer = 10;
         public const int PointsLostPerError = 5;
+        public const int PointsPerCompletedTestFlow = 5;
+        public const int PointsLostPerTestDeviation = 2;
         public const int PointsPerStreakBlock = 0;
         public const int AnswersPerStreakBlock = 3;
 

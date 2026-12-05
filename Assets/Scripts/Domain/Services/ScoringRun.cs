@@ -8,10 +8,16 @@ namespace Domain
         private readonly HashSet<int> _questions = new HashSet<int>();
         private readonly HashSet<int> _attempted = new HashSet<int>();
         private readonly HashSet<int> _solved = new HashSet<int>();
+        private readonly Dictionary<int, SolubilityTestFlow> _testFlows = new Dictionary<int, SolubilityTestFlow>();
+        private readonly Dictionary<int, int> _flowCompoundIds = new Dictionary<int, int>();
+        private int _questionMaximum;
         public GameMode Mode { get; }
         public bool UsesScoring => GameModeRulesFactory.For(Mode).UsesScoring;
         private int _balance;
-        public int Score => System.Math.Max(0, System.Math.Min(ScoringService.MaximumScore, _balance));
+        public int RawScore => System.Math.Max(0, System.Math.Min(Maximum, _balance));
+        // Normalize only for display/classification. Keep negative balances so an
+        // early deviation has the same cost as a late one, with no rounding per test.
+        public int Score => Maximum > 0 ? (int)((long)RawScore * ScoringService.MaximumScore / Maximum) : 0;
         public int CorrectAnswers => _solved.Count;
         public bool Failed { get; private set; }
         public int Errors { get; private set; }
@@ -23,9 +29,15 @@ namespace Domain
         public int ErrorPenaltyTotal { get; private set; }
         public int QuestionPointsEarned { get; private set; }
         public int Bonus { get; private set; }
-        public int TotalBonus => StreakBonus + Bonus;
+        public int FlowBonus { get; private set; }
+        public int FlowPenaltyTotal { get; private set; }
+        public int FlowDeviationCount => _testFlows.Values.Sum(flow => flow.Deviations);
+        public int CompletedFlowCount => _testFlows.Values.Count(flow => flow.IsComplete);
+        public int IdealFlowCount => _testFlows.Values.Count(flow => flow.IsIdeal);
+        public int FlowQuestionCount => _testFlows.Count;
+        public int TotalBonus => StreakBonus + Bonus + FlowBonus;
         public float Stars { get; private set; }
-        public int Maximum { get; private set; }
+        public int Maximum => _questionMaximum + _testFlows.Count * ScoringService.PointsPerCompletedTestFlow;
         public bool Completed { get; private set; }
         public string PhaseId => string.Join("-", _questions.OrderBy(id => id));
 
@@ -34,7 +46,44 @@ namespace Domain
         {
             if (_questions.Count > 0) return;
             foreach (int id in ids) if (id > 0) _questions.Add(id);
-            Maximum = scoring.MaximumPoints(_questions);
+            _questionMaximum = scoring.MaximumPoints(_questions);
+        }
+
+        public bool ConfigureQuestionFlow(int questionId, int compoundId, string group)
+        {
+            if (Completed || Failed || compoundId <= 0 || !_questions.Contains(questionId) ||
+                _attempted.Contains(questionId) || _testFlows.ContainsKey(questionId)) return false;
+            if (!SolubilityTestFlow.TryCreate(group, out var flow)) return false;
+            _testFlows.Add(questionId, flow);
+            _flowCompoundIds.Add(questionId, compoundId);
+            return true;
+        }
+
+        /// <summary>
+        /// Only successful experiments before the first quiz answer are assessed.
+        /// The state belongs to the run, so reopening the scene cannot erase a
+        /// deviation or grant the completion bonus again.
+        /// </summary>
+        public TestFlowStepResult RecordSolubilityTest(int questionId, int compoundId, int solventId)
+        {
+            if (Completed || Failed || _attempted.Contains(questionId) ||
+                !_testFlows.TryGetValue(questionId, out var flow) ||
+                _flowCompoundIds[questionId] != compoundId) return TestFlowStepResult.Ignored;
+
+            var result = flow.RecordTest(solventId);
+            if (!UsesScoring) return result;
+
+            if (result == TestFlowStepResult.Completed)
+            {
+                FlowBonus += ScoringService.PointsPerCompletedTestFlow;
+                _balance += ScoringService.PointsPerCompletedTestFlow;
+            }
+            else if (result == TestFlowStepResult.Deviation)
+            {
+                FlowPenaltyTotal += ScoringService.PointsLostPerTestDeviation;
+                _balance -= ScoringService.PointsLostPerTestDeviation;
+            }
+            return result;
         }
         public bool RecordAnswer(int questionId, bool correct, IScoringService scoring)
         {

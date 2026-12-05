@@ -7,7 +7,8 @@ namespace Core
     /// <summary>Personal records on this device, separated by phase and difficulty.</summary>
     public static class StarRecords
     {
-        private const string Key = "molz.starRecords.v4";
+        // Keep old records stored, but compare only runs with the same scoring rules.
+        private const string Key = "molz.starRecords.v5.testFlow";
         private static StarRecordBook Read()
         {
             try { return JsonUtility.FromJson<StarRecordBook>(PlayerPrefs.GetString(Key, "{}")) ?? new StarRecordBook(); }

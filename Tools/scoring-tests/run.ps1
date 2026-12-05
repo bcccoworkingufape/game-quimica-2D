@@ -13,11 +13,14 @@ try {
         'Assets/Scripts/Domain/Services/IGameModeRules.cs',
         'Assets/Scripts/Domain/Services/GameModeRules.cs',
         'Assets/Scripts/Domain/Services/ScoringService.cs',
+        'Assets/Scripts/Domain/Services/SolubilityTestFlow.cs',
         'Assets/Scripts/Domain/Services/ScoringRun.cs',
         'Assets/Scripts/Domain/Services/StarRecordBook.cs',
         'Assets/Scripts/Domain/UseCases/SubmitAnswerUseCase.cs',
         'Assets/Scripts/Core/QuestionRunTracker.cs',
-        'Tools/scoring-tests/ScoringTests.cs'
+        'Tools/scoring-tests/ScoringTests.cs',
+        'Tools/scoring-tests/TestFlowTests.cs',
+        'Tools/scoring-tests/FlowScoringTests.cs'
     )
     $response = @('/nologo','/nostdlib+','/langversion:9.0','/target:exe',
         ('/out:"' + $output + '/ScoringTests.exe"'))

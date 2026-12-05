@@ -45,7 +45,7 @@ namespace Presentation.Lab
 
             LoadQuestions();
 
-            _gm?.ConfigureScoring(_allQuestions.ConvertAll(q => q.Id));
+            _gm?.ConfigureScoring(_allQuestions);
 
             // informa pro GameManager o total de questões do run
             _gm?.SetTotalQuestions(_allQuestions.Count);

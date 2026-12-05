@@ -139,7 +139,9 @@ internal static class ScoringTests
             }
             Equal(0f, Rules.CalculateStars(100, false), "unfinished phase has no classification");
 
-            Console.WriteLine("PASS: " + checks + " scoring checks.");
+            checks += TestFlowTests.Run();
+            checks += FlowScoringTests.Run();
+            Console.WriteLine("PASS: " + checks + " scoring and solubility flow checks.");
             return 0;
         }
         catch (Exception e)

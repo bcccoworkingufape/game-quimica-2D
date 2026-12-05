@@ -103,6 +103,10 @@ namespace Presentation.Lab
             var response = useCase.Execute(request);
             var outcome = response.Outcome;
 
+            // Count the experiment once it has produced a valid result/history entry.
+            // Merely choosing a bottle or reopening an animation earns no points.
+            _gameManager?.RecordSolubilityTest(outcome);
+
             Debug.Log($"[MIX] compoundId={outcome.Compound.Id}, solventId={outcome.Solvent.Id}, " +
                       $"mixtureType={outcome.MixtureType}, solubility={outcome.SolubilityResult}, " +
                       $"litmus={outcome.LitmusResult}, flask={outcome.FlaskType}");

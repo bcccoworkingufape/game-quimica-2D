@@ -39,6 +39,35 @@ namespace Core
             RunScore.SetQuestions(questionIds, _scoring);
         }
 
+        public void ConfigureScoring(System.Collections.Generic.IEnumerable<Question> questions)
+        {
+            var allQuestions = new System.Collections.Generic.List<Question>(questions);
+            ConfigureScoring(allQuestions.ConvertAll(question => question.Id));
+            var compounds = ServiceLocator.Resolve<ICompoundRepository>();
+            foreach (var question in allQuestions)
+            {
+                var compound = compounds?.GetById(question.CompoundId);
+                if (compound == null || !SolubilityTestFlow.TryCreate(compound.Group, out _))
+                {
+                    Debug.LogWarning($"[GameManager] Questão {question.Id}: composto ou grupo sem percurso de solubilidade configurado.");
+                    continue;
+                }
+                RunScore.ConfigureQuestionFlow(question.Id, compound.Id, compound.Group);
+            }
+        }
+
+        public TestFlowStepResult RecordSolubilityTest(SolubilityOutcome outcome)
+        {
+            if (RunScore == null || outcome?.Compound == null || outcome.Solvent == null ||
+                ActiveQuestionId <= 0 || ActiveQuestionAnsweredCorrect ||
+                (CurrentRules != null && CurrentRules.AppliesLifePenalty && PlayerLives <= 0))
+                return TestFlowStepResult.Ignored;
+
+            var result = RunScore.RecordSolubilityTest(ActiveQuestionId, outcome.Compound.Id, outcome.Solvent.Id);
+            if (result != TestFlowStepResult.Ignored) OnScoreChanged?.Invoke(PlayerScore);
+            return result;
+        }
+
         public SubmitAnswerResponse SubmitAnswer(Question question, string answer)
         {
             if (RunScore == null || question == null || question.Id != ActiveQuestionId ||

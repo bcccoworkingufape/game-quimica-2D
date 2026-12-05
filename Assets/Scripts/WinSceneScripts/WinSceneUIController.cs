@@ -1,4 +1,6 @@
 using Core;
+using Domain;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -55,16 +57,7 @@ public class WinSceneUI_Controller : MonoBehaviour
             }
         }
         if (titleText != null) titleText.text = completed ? "Fase concluída!" : "Sem classificação";
-        if (summaryText != null)
-        {
-            summaryText.enableAutoSizing = true;
-            summaryText.fontSizeMax = 44;
-            summaryText.text = completed
-                ? ranked
-                    ? $"{count} de 5 estrelas\nPrimeira tentativa: {run.FirstAttemptCorrect}/{gm.TotalQuestionsInRun} • Erros: {run.Errors}\nPontos: {run.Score}/100"
-                    : "Você concluiu todas as questões!\nModo de estudo sem pontuação ou classificação."
-                : "Conclua todas as questões para finalizar a fase.";
-        }
+        UpdateSummary(run);
         if (gm != null && gm.CurrentDifficulty != null)
         {
             if (difficultyText != null) difficultyText.text = gm.CurrentDifficulty.difficultyName;
@@ -72,6 +65,43 @@ public class WinSceneUI_Controller : MonoBehaviour
         }
         if (progressText != null) progressText.text = completed ? "100%" : "—";
         if (recordText != null) recordText.text = ranked ? $"Total: {StarRecords.Total(run.Mode)} estrelas" : "";
+    }
+
+    private void UpdateSummary(ScoringRun run)
+    {
+        if (summaryText == null) return;
+
+        // Centraliza o conteúdo entre o cabeçalho e os botões, com espaço
+        // para uma mensagem maior sem reduzir a leitura do resultado.
+        summaryText.enableAutoSizing = true;
+        summaryText.fontSizeMin = 52;
+        summaryText.fontSizeMax = 60;
+        summaryText.rectTransform.anchoredPosition = new Vector2(0.8f, 25f);
+        summaryText.rectTransform.sizeDelta = new Vector2(780f, 420f);
+        summaryText.margin = Vector4.zero;
+        summaryText.alignment = TextAlignmentOptions.Center;
+        summaryText.fontStyle = FontStyles.Normal;
+        summaryText.raycastTarget = false;
+        summaryText.text = BuildSummary(run);
+    }
+
+    private static string BuildSummary(ScoringRun run)
+    {
+        if (run == null || !run.Completed)
+            return "<size=125%><b>Continue descobrindo!</b></size>\n\n" +
+                "Cada tentativa traz uma nova pista.";
+
+        if (!run.UsesScoring)
+            return "<size=125%><b>Boa investigação!</b></size>\n" +
+                "Continue descobrindo!\n\n" +
+                "Estudo Livre concluído\n" +
+                "Aprenda no seu ritmo.";
+
+        string starsLabel = run.Stars.ToString("0.#", CultureInfo.GetCultureInfo("pt-BR"));
+        return "<size=125%><b>Boa investigação!</b></size>\n" +
+            "Continue descobrindo!\n\n" +
+            $"<b>{run.Score}/100 pontos</b>\n" +
+            $"{starsLabel} de 5 estrelas";
     }
 
     public void LoadScene(string nomeDaCena)
