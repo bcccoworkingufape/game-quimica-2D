@@ -16,6 +16,15 @@ namespace Domain
             if (outcome == null)
                 throw new ArgumentNullException(nameof(outcome));
 
+            // Mantém apenas resultados únicos: o mesmo composto com o mesmo solvente
+            // sempre gera o mesmo resultado, então repetir o teste não cria nova entrada.
+            foreach (var existing in _entries)
+            {
+                if (existing.Outcome.Compound.Id == outcome.Compound.Id &&
+                    existing.Outcome.Solvent.Id == outcome.Solvent.Id)
+                    return existing;
+            }
+
             var entry = new MixtureHistoryEntry(
                 order: _nextOrder++,
                 timestamp: DateTime.Now,
