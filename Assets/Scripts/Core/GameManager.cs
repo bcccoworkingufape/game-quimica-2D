@@ -96,6 +96,9 @@ namespace Core
         public int ActiveQuestionId => _runTracker.ActiveQuestionId;
         public bool ActiveQuestionAnsweredCorrect => _runTracker.ActiveQuestionAnsweredCorrect;
 
+        /// <summary>Quantidade de questões já concluídas no run atual (base do número exibido ao jogador).</summary>
+        public int CompletedQuestionsCount => _runTracker.CompletedCount;
+
         private IGameModeRules CurrentRules =>
             CurrentDifficulty != null ? GameModeRulesFactory.For(CurrentDifficulty.mode) : null;
 

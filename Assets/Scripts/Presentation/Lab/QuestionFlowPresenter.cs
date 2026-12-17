@@ -121,7 +121,10 @@ namespace Presentation.Lab
             if (_currentQuestion == null)
                 return;
 
-            uiController.questionPanelTitle.text = $"Questão {_currentQuestion.Id}";
+            // Numeração incremental para o jogador (1, 2, 3...), independente do id no JSON.
+            int displayNumber = (_gm != null ? _gm.CompletedQuestionsCount : 0) + 1;
+            if (uiController != null && uiController.questionPanelTitle != null)
+                uiController.questionPanelTitle.text = $"Questão {displayNumber}";
             uiController?.SetupQuestionPanel(_currentQuestion);
             uiController?.ShowQuestionPanel();
         }
