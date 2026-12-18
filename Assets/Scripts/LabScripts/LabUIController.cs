@@ -363,12 +363,14 @@ namespace LabScripts
 
             SfxManager.Instance?.PlayTreeClick();
             OverlayAnimator.Show(treePanel);
+            darkBackground?.SetActive(true);
         }
 
         public void HideTreePanel()
         {
             SfxManager.Instance?.PlayButtonClick();
             OverlayAnimator.Hide(treePanel);
+            darkBackground?.SetActive(false);
         }
 
         // ─────────────────────────────────────────────
