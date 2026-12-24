@@ -502,7 +502,7 @@ namespace Presentation.Tutorial
             steps.Add(new Step
             {
                 Kind = StepKind.Read,
-                Text = () => "<b>Tutorial concluído!</b> Se precisar relembrar, o <b>Glossário</b> tem um resumo deste tutorial, além de guias sobre solubilidade e grupos. Para refazer o tutorial, use <b>Como jogar</b> no menu de pausa.",
+                Text = () => "<b>Tutorial concluído!</b> Se precisar relembrar, o <b>Glossário</b> tem um resumo deste tutorial, além de guias sobre solubilidade e grupos. Para refazer o tutorial, use o <b>Como jogar</b> no menu de pausa.",
                 Targets = () => T(glossaryButton),
                 Action = "Concluir",
                 Delay = 1.0f
