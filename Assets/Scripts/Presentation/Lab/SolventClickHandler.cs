@@ -11,6 +11,9 @@ public class SolventClickHandler : MonoBehaviour
     [Header("Referência")]
     [SerializeField] private MixingRoundController mixingRoundController;
 
+    public int SolventId => solventId;
+    public string SolventName => solventName;
+
     private void Awake()
     {
         if (mixingRoundController == null)

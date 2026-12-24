@@ -113,6 +113,26 @@ namespace Presentation.Lab
             Debug.Log("A questão atual é a de id: " + _currentQuestion.Id);
         }
 
+        /// <summary>
+        /// Troca a questão atual pela do grupo pedido (usado pelo tutorial, para ter uma rota fixa e curta).
+        /// A questão sorteada volta para a lista e aparece depois. Não troca se a questão pedida já foi
+        /// concluída ou se o jogador já fez testes na amostra atual, para não perder o progresso dele.
+        /// </summary>
+        public bool TryUseQuestionOfGroup(string group)
+        {
+            if (_gm == null || _currentQuestion == null || _gm.ActiveQuestionAnsweredCorrect) return false;
+            if (_historyService == null || _historyService.GetAll().Count > 0) return false;
+
+            var compounds = ServiceLocator.Resolve<ICompoundRepository>();
+            var question = GetAvailableQuestions().Find(q => compounds?.GetById(q.CompoundId)?.Group == group);
+            if (question == null) return false;
+
+            _currentQuestion = question;
+            _gm.SetActiveQuestion(question.Id);
+            mixingRoundController?.SetCurrentCompound(question.CompoundId);
+            return true;
+        }
+
         public void ShowQuestionForCurrentCompound()
         {
             if (_currentQuestion == null)
@@ -127,6 +147,15 @@ namespace Presentation.Lab
                 uiController.questionPanelTitle.text = $"Questão {displayNumber}";
             uiController?.SetupQuestionPanel(_currentQuestion);
             uiController?.ShowQuestionPanel();
+        }
+
+        /// <summary>Índice da alternativa correta da questão atual (-1 se não houver). Usado pelo tutorial.</summary>
+        public int GetCorrectAlternativeIndex()
+        {
+            if (_currentQuestion == null) return -1;
+            for (int i = 0; i < _currentQuestion.Alternatives.Count; i++)
+                if (_currentQuestion.Alternatives[i] == _currentQuestion.CorrectAnswer) return i;
+            return -1;
         }
 
         public void OnAnswerSelected(int optionIndex)

@@ -27,6 +27,9 @@ namespace Presentation.Lab
 
         public int CurrentCompoundId => currentCompoundId;
 
+        /// <summary>Se definido, só os solventes aceitos pelo filtro reagem ao toque (tutorial guiado).</summary>
+        public System.Func<int, bool> SolventFilter { get; set; }
+
         private int _selectedSolventId = -1;
         private string _selectedSolventName;
 
@@ -70,6 +73,8 @@ namespace Presentation.Lab
         /// </summary>
         public void OnSolventClicked(int solventId, string solventName)
         {
+            if (SolventFilter != null && !SolventFilter(solventId)) return;
+
             _selectedSolventId = solventId;
             _selectedSolventName = solventName;
 

@@ -82,6 +82,12 @@ namespace LabScripts
         [Header("Painel de Informações")]
         public GameObject infoPanel;
 
+        [Header("Tutorial guiado")]
+        [SerializeField] private Presentation.Tutorial.TutorialController tutorialController;
+
+        /// <summary>Verdadeiro enquanto o painel de resultado do teste (frasco) está aberto.</summary>
+        public bool IsSolutionPanelOpen => solutionPanelAnimator != null && solutionPanelAnimator.IsOpen;
+
         [Header("Toggle de Música")]
         [SerializeField] private GameObject musicOnObject;
         [SerializeField] private GameObject musicOffObject;
@@ -163,6 +169,8 @@ namespace LabScripts
         {
             SfxManager.Instance?.PlayButtonClick();
             OverlayAnimator.Hide(infoPanel);
+            // Na primeira vez que o jogador chega aqui, o tutorial guiado começa.
+            tutorialController?.TryAutoStart();
         }
 
         // ─────────────────────────────────────────────
