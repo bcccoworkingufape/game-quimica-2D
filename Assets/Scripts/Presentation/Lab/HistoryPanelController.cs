@@ -84,9 +84,10 @@ namespace Presentation.Lab
                 return;
             }
 
-            // renderiza itens
-            foreach (var entry in entries)
+            // renderiza como pilha: o teste mais recente fica no topo
+            for (int i = count - 1; i >= 0; i--)
             {
+                var entry = entries[i];
                 var go = Instantiate(historyItemPrefab, listContainer);
                 var rect = go.transform as RectTransform;
                 if (rect != null) rect.localScale = Vector3.one;
