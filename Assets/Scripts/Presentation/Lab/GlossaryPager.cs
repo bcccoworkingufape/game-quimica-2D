@@ -17,6 +17,19 @@ namespace Presentation.Lab
 
         private int _index = -1;
 
+        public int CurrentPage => _index;
+        public int PageCount => pages != null ? pages.Length : 0;
+        public RectTransform NextButtonRect => nextButton != null ? (RectTransform)nextButton.transform : null;
+        public RectTransform PreviousButtonRect => previousButton != null ? (RectTransform)previousButton.transform : null;
+
+        /// <summary>Página que contém o elemento (-1 se nenhuma).</summary>
+        public int PageOf(Transform element)
+        {
+            for (int i = 0; i < PageCount; i++)
+                if (pages[i] != null && element.IsChildOf(pages[i].transform)) return i;
+            return -1;
+        }
+
         private void Awake()
         {
             if (previousButton != null) previousButton.onClick.AddListener(() => Show(_index - 1));

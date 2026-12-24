@@ -43,6 +43,9 @@ namespace Presentation.Lab
 
         public bool IsOpen => overlay != null && overlay.activeSelf;
 
+        /// <summary>Índice da aba selecionada no momento (-1 se nenhuma ainda).</summary>
+        public int CurrentTab => _currentTab;
+
         private void Awake()
         {
             if (openButton == null) openButton = GetComponent<Button>();

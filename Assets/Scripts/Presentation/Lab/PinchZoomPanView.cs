@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -157,6 +158,40 @@ namespace Presentation.Lab
 
             // Ao abrir, mostra a imagem inteira e centralizada (zoom mínimo).
             ApplyZoom(1f, Vector2.zero);
+        }
+
+        /// <summary>
+        /// Aproxima suavemente uma área da imagem (coordenadas de 0 a 1, origem embaixo à esquerda).
+        /// </summary>
+        /// <param name="fill">Fração da largura do viewport que a área deve ocupar.</param>
+        /// <param name="zoomLimit">Zoom máximo a usar neste enquadramento.</param>
+        public void FocusOn(Rect area, float fill, float zoomLimit)
+        {
+            if (content == null || !isActiveAndEnabled || area.width <= 0f) return;
+            float zoom = _viewport.rect.width * fill / Mathf.Max(1f, _baseSize.x * area.width);
+            zoom = Mathf.Clamp(zoom, 1f, Mathf.Min(zoomLimit, maxZoom));
+            StopAllCoroutines();
+            StartCoroutine(AnimateFocus(area.center - new Vector2(0.5f, 0.5f), zoom));
+        }
+
+        private IEnumerator AnimateFocus(Vector2 offset, float targetZoom)
+        {
+            const float duration = 0.45f;
+            float startZoom = _zoom;
+            Vector2 startPosition = content.anchoredPosition;
+            for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
+            {
+                float k = Mathf.SmoothStep(0f, 1f, t / duration);
+                Apply(k);
+                yield return null;
+            }
+            Apply(1f);
+
+            void Apply(float k)
+            {
+                Vector2 target = -Vector2.Scale(offset, _baseSize) * targetZoom;
+                ApplyZoom(Mathf.Lerp(startZoom, targetZoom, k), Vector2.Lerp(startPosition, target, k));
+            }
         }
 
         private void ZoomAt(Vector2 focusLocal, float factor)
