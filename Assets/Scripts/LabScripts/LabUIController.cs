@@ -63,9 +63,8 @@ namespace LabScripts
 
         [Header("Vidas (corações)")]
         [SerializeField] private GameObject[] heartIcons;
-
-        [Header("Estrelas (painel de vitória)")]
-        [SerializeField] private GameObject[] starIcons;
+        [Tooltip("Imagem que fica no lugar de cada vida perdida.")]
+        [SerializeField] private Sprite emptyHeartSprite;
 
         [Header("Integração com lógica da fase")]
         [SerializeField] private MixingRoundController mixingRoundController;
@@ -109,9 +108,10 @@ namespace LabScripts
         {
             _hud = new LabHudView(
                 difficultyText, livesText, modeText, percentageText,
-                heartIcons, starIcons,
+                heartIcons,
                 treeButton, treeButtonGraphicsToTint, treeEnabledColor, treeDisabledColor,
-                treePanel);
+                treePanel,
+                emptyHeartSprite);
 
             var audioService = ServiceLocator.TryResolve<IAudioService>(out var a)
                 ? a : (IAudioService)new UnityAudioService();
@@ -261,7 +261,8 @@ namespace LabScripts
         // Question Panel
         // ─────────────────────────────────────────────
 
-        public void SetupQuestionPanel(Question question)
+        /// <param name="eliminated">Índices das alternativas já erradas: ficam desabilitadas e riscadas.</param>
+        public void SetupQuestionPanel(Question question, System.Collections.Generic.ICollection<int> eliminated = null)
         {
             if (questionAlternativeTexts == null || questionAlternativeTexts.Length == 0)
                 return;
@@ -279,8 +280,18 @@ namespace LabScripts
                 if (parentObj != null)
                     parentObj.SetActive(hasOption);
 
-                if (hasOption)
-                    label.text = question.Alternatives[i];
+                if (!hasOption) continue;
+
+                // Alternativa já errada: texto esmaecido com o risco em cor cheia por cima.
+                bool isEliminated = eliminated != null && eliminated.Contains(i);
+                string option = question.Alternatives[i];
+                string color = ColorUtility.ToHtmlStringRGB(label.color);
+                label.text = isEliminated
+                    ? $"<s color=#{color}FF><color=#{color}80>{option}</color></s>"
+                    : option;
+
+                var button = parentObj != null ? parentObj.GetComponent<Button>() : null;
+                if (button != null) button.interactable = !isEliminated;
             }
         }
 
@@ -304,8 +315,8 @@ namespace LabScripts
             SfxManager.Instance?.PlayButtonClick();
 
             Debug.Log($"[LabUI] Alternativa escolhida index={optionIndex}");
-            HideQuestionPanel();
 
+            // O quiz só fecha no acerto (ou na derrota); no erro ele continua aberto.
             if (questionFlowPresenter != null)
             {
                 questionFlowPresenter.OnAnswerSelected(optionIndex);
@@ -314,6 +325,39 @@ namespace LabScripts
             {
                 Debug.LogWarning("[LabUIController] QuestionFlowPresenter não atribuído.");
             }
+        }
+
+        private const float ShakeDuration = 0.45f;
+        private const float ShakeDistance = 22f;
+        private const float ShakeCycles = 5f;
+
+        /// <summary>
+        /// Feedback de erro dentro do quiz: risca e desabilita a alternativa e treme só o botão dela.
+        /// </summary>
+        public void ShowWrongAnswer(Question question, int optionIndex, System.Collections.Generic.ICollection<int> eliminated)
+        {
+            SetupQuestionPanel(question, eliminated);
+
+            if (questionAlternativeTexts == null || optionIndex < 0 || optionIndex >= questionAlternativeTexts.Length) return;
+            var label = questionAlternativeTexts[optionIndex];
+            if (label != null && label.transform.parent is RectTransform button)
+                StartCoroutine(Shake(button));
+        }
+
+        private static IEnumerator Shake(RectTransform target)
+        {
+            float restX = target.anchoredPosition.x;
+            for (float t = 0f; t < ShakeDuration; t += Time.unscaledDeltaTime)
+            {
+                float progress = t / ShakeDuration;
+                float offset = Mathf.Sin(progress * ShakeCycles * 2f * Mathf.PI) * ShakeDistance * (1f - progress);
+                SetX(restX + offset);
+                yield return null;
+            }
+            SetX(restX);
+
+            // Só o eixo X: a altura continua sendo do layout da lista.
+            void SetX(float x) => target.anchoredPosition = new Vector2(x, target.anchoredPosition.y);
         }
 
         /// <summary>
@@ -385,16 +429,8 @@ namespace LabScripts
         // Question Error Panel
         // ─────────────────────────────────────────────
 
-        public void ShowQuestionErrorPanel()
-        {
-            OverlayAnimator.Show(questionErrorPanel);
-            darkBackground?.SetActive(true);
-        }
-
-        /// <summary>
-        /// Fecha o painel de erro e reabre o painel de alternativas.
-        /// O questionPanel abre com animação após o errorPanel terminar de fechar.
-        /// </summary>
+        // O painel "Tentar Novamente" saiu da cena: o erro é mostrado no próprio quiz (ShowWrongAnswer).
+        // Ele está guardado em Prefabs - UI/QuestionError_Overlay; este método é o do botão dele.
         public void HideQuestionErrorPanel()
         {
             SfxManager.Instance?.PlayButtonClick();
@@ -416,9 +452,6 @@ namespace LabScripts
                     ? "Composto X:"
                     : $"Composto X:\n{compoundName}";
 
-            // Feedback visual da resposta correta. Esta estrela não participa
-            // do cálculo nem da classificação final da fase.
-            _hud?.ShowAnswerSuccessStar();
             OverlayAnimator.Show(questionVictoryPanel);
             darkBackground?.SetActive(true);
         }
@@ -431,10 +464,7 @@ namespace LabScripts
 
         public void HideQuestionVictoryPanel()
         {
-            OverlayAnimator.Hide(questionVictoryPanel, onComplete: () =>
-            {
-                _hud?.ClearStars();
-            });
+            OverlayAnimator.Hide(questionVictoryPanel);
             darkBackground?.SetActive(false);
         }
 
@@ -448,7 +478,6 @@ namespace LabScripts
             darkBackground?.SetActive(false);
             OverlayAnimator.Hide(questionVictoryPanel, onComplete: () =>
             {
-                _hud?.ClearStars();
                 _presenter?.OnNextPhaseRequested();
             });
         }
@@ -476,6 +505,24 @@ namespace LabScripts
         // ─────────────────────────────────────────────
 
         public void ShowDefeatPanel()
+        {
+            // Se a última vida foi perdida no quiz, deixa o botão terminar de tremer antes.
+            if (questionPanel != null && questionPanel.activeInHierarchy)
+                StartCoroutine(ShowDefeatAfterWrongAnswer());
+            else
+                OpenDefeatPanel();
+        }
+
+        private IEnumerator ShowDefeatAfterWrongAnswer()
+        {
+            // bloqueia os toques no quiz durante a espera, sem esmaecer os outros botões
+            if (questionPanel.TryGetComponent<CanvasGroup>(out var group)) group.blocksRaycasts = false;
+            yield return new WaitForSecondsRealtime(ShakeDuration + 0.25f);
+            OverlayAnimator.HideImmediate(questionPanel);
+            OpenDefeatPanel();
+        }
+
+        private void OpenDefeatPanel()
         {
             SfxManager.Instance?.PlayLose();
 
@@ -599,8 +646,6 @@ namespace LabScripts
             darkBackground?.SetActive(false);
 
             if (victoryCompoundText) victoryCompoundText.text = "Composto X:";
-
-            _hud?.ClearStars();
 
             GameManager.Instance?.ResetRunState(resetScore, resetLives);
 

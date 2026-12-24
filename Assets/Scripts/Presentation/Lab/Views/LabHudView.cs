@@ -20,7 +20,8 @@ namespace Presentation.Lab
         private readonly TextMeshProUGUI _percentageText;
 
         private readonly GameObject[] _heartIcons;
-        private readonly GameObject[] _starIcons;
+        private readonly Sprite _fullHeart;
+        private readonly Sprite _emptyHeart;
 
         private readonly Button _treeButton;
         private readonly Graphic[] _treeGraphicsToTint;
@@ -34,24 +35,25 @@ namespace Presentation.Lab
             TextMeshProUGUI modeText,
             TextMeshProUGUI percentageText,
             GameObject[] heartIcons,
-            GameObject[] starIcons,
             Button treeButton,
             Graphic[] treeGraphicsToTint,
             Color treeEnabled,
             Color treeDisabled,
-            GameObject treePanel)
+            GameObject treePanel,
+            Sprite emptyHeart)
         {
             _difficultyText = difficultyText;
             _livesText = livesText;
             _modeText = modeText;
             _percentageText = percentageText;
             _heartIcons = heartIcons;
-            _starIcons = starIcons;
             _treeButton = treeButton;
             _treeGraphicsToTint = treeGraphicsToTint;
             _treeEnabled = treeEnabled;
             _treeDisabled = treeDisabled;
             _treePanel = treePanel;
+            _emptyHeart = emptyHeart;
+            _fullHeart = HeartImage(0) != null ? HeartImage(0).sprite : null;
         }
 
         public void RenderDifficulty(DifficultyLevelData data, string modeLabel)
@@ -96,9 +98,21 @@ namespace Presentation.Lab
             }
             // No modo de estudo, os corações continuam visíveis como parte da HUD,
             // mas não representam tentativas: o texto deixa claro que são ilimitadas.
-            int visible = mode == GameMode.Estudo_Livre ? slots : Mathf.Min(lives, slots);
-            SetIconsActive(_heartIcons, visible);
+            int filled = mode == GameMode.Estudo_Livre ? slots : Mathf.Min(lives, slots);
+            SetIconsActive(_heartIcons, slots);
+
+            // Vidas perdidas deixam o coração vazio no lugar.
+            for (int i = 0; _heartIcons != null && i < _heartIcons.Length; i++)
+            {
+                var image = HeartImage(i);
+                if (image != null) image.sprite = i < filled || _emptyHeart == null ? _fullHeart : _emptyHeart;
+            }
         }
+
+        private Image HeartImage(int index) =>
+            _heartIcons != null && index < _heartIcons.Length && _heartIcons[index] != null
+                ? _heartIcons[index].GetComponent<Image>()
+                : null;
 
         public void RenderProgress(int percentage)
         {
@@ -126,14 +140,6 @@ namespace Presentation.Lab
                 _treeButton.targetGraphic.color = tint;
             }
         }
-
-        public void ClearStars() => SetIconsActive(_starIcons, 0);
-
-        /// <summary>
-        /// Exibe uma única estrela como confirmação visual de uma resposta certa.
-        /// Não representa nem altera a classificação final da fase.
-        /// </summary>
-        public void ShowAnswerSuccessStar() => SetIconsActive(_starIcons, 1);
 
         public static void SetIconsActive(GameObject[] icons, int count)
         {

@@ -22,6 +22,9 @@ namespace Presentation.Lab
         private readonly List<Question> _allQuestions = new List<Question>();
         private Question _currentQuestion;
 
+        // Alternativas já erradas em cada questão do run (id da questão -> índices)
+        private readonly Dictionary<int, HashSet<int>> _wrongAlternatives = new Dictionary<int, HashSet<int>>();
+
         private void Awake()
         {
             if (uiController == null) uiController = FindAnyObjectByType<LabUIController>();
@@ -145,7 +148,8 @@ namespace Presentation.Lab
             int displayNumber = (_gm != null ? _gm.CompletedQuestionsCount : 0) + 1;
             if (uiController != null && uiController.questionPanelTitle != null)
                 uiController.questionPanelTitle.text = $"Questão {displayNumber}";
-            uiController?.SetupQuestionPanel(_currentQuestion);
+            _wrongAlternatives.TryGetValue(_currentQuestion.Id, out var eliminated);
+            uiController?.SetupQuestionPanel(_currentQuestion, eliminated);
             uiController?.ShowQuestionPanel();
         }
 
@@ -162,6 +166,7 @@ namespace Presentation.Lab
         {
             if (_currentQuestion == null) return;
             if (optionIndex < 0 || optionIndex >= _currentQuestion.Alternatives.Count) return;
+            if (_wrongAlternatives.TryGetValue(_currentQuestion.Id, out var wrong) && wrong.Contains(optionIndex)) return;
 
             string selectedAnswer = _currentQuestion.Alternatives[optionIndex];
 
@@ -172,12 +177,16 @@ namespace Presentation.Lab
             if (result.IsCorrect)
             {
                 SfxManager.Instance?.PlayCorrect();
+                uiController?.HideQuestionPanel();
                 uiController?.ShowQuestionVictoryPanel(_currentQuestion.CorrectAnswer);
             }
             else
             {
+                if (wrong == null) _wrongAlternatives[_currentQuestion.Id] = wrong = new HashSet<int>();
+                wrong.Add(optionIndex);
+
                 SfxManager.Instance?.PlayWrong();
-                if (_gm.PlayerLives > 0) uiController?.ShowQuestionErrorPanel();
+                uiController?.ShowWrongAnswer(_currentQuestion, optionIndex, wrong);
             }
         }
 
