@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Domain
 {
@@ -22,6 +23,8 @@ namespace Domain
 
         public int CorrectSteps { get; private set; }
         public int TotalSteps => _solventIds.Length;
+        /// <summary>Solvent IDs of the ideal route, in order.</summary>
+        public IReadOnlyList<int> SolventPath => _solventIds;
         public int Deviations { get; private set; }
         public bool IsComplete => CorrectSteps == TotalSteps;
         public bool IsIdeal => IsComplete && Deviations == 0;
@@ -76,6 +79,14 @@ namespace Domain
 
             flow = new SolubilityTestFlow(path);
             return true;
+        }
+
+        /// <summary>True when this solvent is a route step the player already performed.</summary>
+        public bool IsStepDone(int solventId)
+        {
+            for (int i = 0; i < CorrectSteps; i++)
+                if (_solventIds[i] == solventId) return true;
+            return false;
         }
 
         public TestFlowStepResult RecordTest(int solventId)

@@ -85,6 +85,10 @@ namespace Domain
             }
             return result;
         }
+        /// <summary>True when the solvent is a route step already performed for this question.</summary>
+        public bool IsTestStepDone(int questionId, int solventId) =>
+            _testFlows.TryGetValue(questionId, out var flow) && flow.IsStepDone(solventId);
+
         public bool RecordAnswer(int questionId, bool correct, IScoringService scoring)
         {
             if (Completed || Failed || !_questions.Contains(questionId) || _solved.Contains(questionId)) return false;

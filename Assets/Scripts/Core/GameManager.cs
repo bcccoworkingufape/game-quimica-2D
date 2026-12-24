@@ -58,9 +58,15 @@ namespace Core
 
         public TestFlowStepResult RecordSolubilityTest(SolubilityOutcome outcome)
         {
-            if (RunScore == null || outcome?.Compound == null || outcome.Solvent == null ||
+            if (outcome?.Compound == null || outcome.Solvent == null) return TestFlowStepResult.Ignored;
+            OnSolubilityTestPerformed?.Invoke(outcome);
+
+            if (RunScore == null ||
                 ActiveQuestionId <= 0 || ActiveQuestionAnsweredCorrect ||
                 (CurrentRules != null && CurrentRules.AppliesLifePenalty && PlayerLives <= 0))
+                return TestFlowStepResult.Ignored;
+
+            if (IgnoreRepeatedTests && RunScore.IsTestStepDone(ActiveQuestionId, outcome.Solvent.Id))
                 return TestFlowStepResult.Ignored;
 
             var result = RunScore.RecordSolubilityTest(ActiveQuestionId, outcome.Compound.Id, outcome.Solvent.Id);
@@ -88,6 +94,12 @@ namespace Core
         public event Action<DifficultyLevelData> OnDifficultyChanged;
         public event Action<int> OnLivesChanged;
         public event Action<int> OnScoreChanged;
+        /// <summary>Disparado a cada teste de solubilidade realizado (usado pelo tutorial guiado).</summary>
+        public event Action<SolubilityOutcome> OnSolubilityTestPerformed;
+        /// <summary>
+        /// Ligado só durante o tutorial guiado: refazer um teste que já valeu não conta como desvio.
+        /// </summary>
+        public bool IgnoreRepeatedTests { get; set; }
         public event Action OnGameStarted;
         public event Action OnGameOver;
         public event Action<int> OnProgressChanged;
