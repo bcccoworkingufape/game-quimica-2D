@@ -1,3 +1,4 @@
+using Core.Audio;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -32,9 +33,17 @@ namespace Presentation.Lab
 
         private void Awake()
         {
-            if (previousButton != null) previousButton.onClick.AddListener(() => Show(_index - 1));
-            if (nextButton != null) nextButton.onClick.AddListener(() => Show(_index + 1));
+            if (previousButton != null) previousButton.onClick.AddListener(() => Turn(-1));
+            if (nextButton != null) nextButton.onClick.AddListener(() => Turn(1));
             Show(0);
+        }
+
+        /// <summary>Virada de página feita pelo jogador (com som).</summary>
+        private void Turn(int step)
+        {
+            int before = _index;
+            Show(_index + step);
+            if (_index != before) SfxManager.Instance?.PlayGlossaryPage();
         }
 
         public void Show(int index)

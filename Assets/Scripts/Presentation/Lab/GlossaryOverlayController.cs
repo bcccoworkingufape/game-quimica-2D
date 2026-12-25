@@ -74,7 +74,7 @@ namespace Presentation.Lab
         {
             if (overlay == null || IsOpen) return;
 
-            SfxManager.Instance?.PlayButtonClick();
+            SfxManager.Instance?.PlayGlossaryOpen();
             if (darkBackground != null) darkBackground.SetActive(true);
             SelectTab(defaultTabIndex, false);
             OverlayAnimator.Show(overlay);
@@ -84,7 +84,7 @@ namespace Presentation.Lab
         {
             if (!IsOpen) return;
 
-            SfxManager.Instance?.PlayButtonClick();
+            SfxManager.Instance?.PlayGlossaryClose();
             if (darkBackground != null) darkBackground.SetActive(false);
             OverlayAnimator.Hide(overlay);
         }
@@ -93,7 +93,7 @@ namespace Presentation.Lab
         {
             if (tabs == null || index < 0 || index >= tabs.Length || index == _currentTab) return;
 
-            if (playSfx) SfxManager.Instance?.PlayButtonClick();
+            if (playSfx) SfxManager.Instance?.PlayGlossaryTab();
             _currentTab = index;
 
             for (int i = 0; i < tabs.Length; i++)

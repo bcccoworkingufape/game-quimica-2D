@@ -14,7 +14,11 @@ namespace Core.Audio
         Wrong,
         Win,
         Lose,
-        BottleFill
+        BottleFill,
+        GlossaryOpen,
+        GlossaryClose,
+        GlossaryTab,
+        GlossaryPage
     }
 
     [RequireComponent(typeof(AudioSource))]
@@ -37,6 +41,10 @@ namespace Core.Audio
         [SerializeField] private AudioClip win;
         [SerializeField] private AudioClip lose;
         [SerializeField] private AudioClip bottleFill;
+        [SerializeField] private AudioClip glossaryOpen;
+        [SerializeField] private AudioClip glossaryClose;
+        [SerializeField] private AudioClip glossaryTab;
+        [SerializeField] private AudioClip glossaryPage;
 
         private AudioSource _audioSource;
         private bool _isSfxEnabled = true;
@@ -80,8 +88,12 @@ namespace Core.Audio
             if (mix == null) mix = Resources.Load<AudioClip>("Audio/SFX/mistura");
             if (correct == null) correct = Resources.Load<AudioClip>("Audio/SFX/acertou");
             if (bottleFill == null) bottleFill = Resources.Load<AudioClip>("Audio/SFX/garrafa_enchendo");
+            if (glossaryOpen == null) glossaryOpen = Resources.Load<AudioClip>("Audio/SFX/glossario_click");
+            if (glossaryClose == null) glossaryClose = Resources.Load<AudioClip>("Audio/SFX/glossario_close");
+            if (glossaryTab == null) glossaryTab = Resources.Load<AudioClip>("Audio/SFX/marcador_flip");
+            if (glossaryPage == null) glossaryPage = Resources.Load<AudioClip>("Audio/SFX/pagina_flip");
             //Futuros
-            if (wrong == null) wrong = Resources.Load<AudioClip>("Audio/SFX/errou");
+            if (wrong == null) wrong = Resources.Load<AudioClip>("Audio/SFX/quiz_erro");
             if (win == null) win = Resources.Load<AudioClip>("Audio/SFX/ganhou");
             if (lose == null) lose = Resources.Load<AudioClip>("Audio/SFX/perdeu");
         }
@@ -151,6 +163,10 @@ namespace Core.Audio
         public void PlayWin() => Play(SfxId.Win);
         public void PlayLose() => Play(SfxId.Lose);
         public void PlayBottleFill() => Play(SfxId.BottleFill);
+        public void PlayGlossaryOpen() => Play(SfxId.GlossaryOpen);
+        public void PlayGlossaryClose() => Play(SfxId.GlossaryClose);
+        public void PlayGlossaryTab() => Play(SfxId.GlossaryTab);
+        public void PlayGlossaryPage() => Play(SfxId.GlossaryPage);
 
         private AudioClip GetClip(SfxId sfxId)
         {
@@ -165,6 +181,10 @@ namespace Core.Audio
                 SfxId.Win => win,
                 SfxId.Lose => lose,
                 SfxId.BottleFill => bottleFill,
+                SfxId.GlossaryOpen => glossaryOpen,
+                SfxId.GlossaryClose => glossaryClose,
+                SfxId.GlossaryTab => glossaryTab,
+                SfxId.GlossaryPage => glossaryPage,
                 _ => null
             };
         }
