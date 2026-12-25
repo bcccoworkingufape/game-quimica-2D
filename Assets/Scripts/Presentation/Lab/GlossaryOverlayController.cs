@@ -75,7 +75,7 @@ namespace Presentation.Lab
             if (overlay == null || IsOpen) return;
 
             SfxManager.Instance?.PlayGlossaryOpen();
-            if (darkBackground != null) darkBackground.SetActive(true);
+            OverlayAnimator.ShowBackdrop(darkBackground);
             SelectTab(defaultTabIndex, false);
             OverlayAnimator.Show(overlay);
         }
@@ -85,7 +85,7 @@ namespace Presentation.Lab
             if (!IsOpen) return;
 
             SfxManager.Instance?.PlayGlossaryClose();
-            if (darkBackground != null) darkBackground.SetActive(false);
+            OverlayAnimator.HideBackdrop(darkBackground);
             OverlayAnimator.Hide(overlay);
         }
 

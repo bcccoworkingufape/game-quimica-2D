@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Core;
 using Domain;
 using LabScripts;
+using Presentation.Common;
 using Presentation.Lab;
 using TMPro;
 using UnityEngine;
@@ -168,6 +169,8 @@ namespace Presentation.Tutorial
         {
             if (IsRunning) return;
             lab?.ResumeGame();
+            // O painel inicial pode ainda estar aberto atrás da pausa e cobriria os alvos.
+            if (lab != null) OverlayAnimator.Hide(lab.infoPanel);
             Begin();
         }
 

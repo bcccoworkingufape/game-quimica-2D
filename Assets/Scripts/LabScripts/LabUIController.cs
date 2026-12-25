@@ -232,7 +232,7 @@ namespace LabScripts
             {
                 solutionPanelAnimator.Open();
                 animator.enabled = true;
-                darkBackground?.SetActive(true);
+                OverlayAnimator.ShowBackdrop(darkBackground);
             }
             else
             {
@@ -247,7 +247,7 @@ namespace LabScripts
                 var stateInfo = animator.GetCurrentAnimatorStateInfo(0);
                 animator.Play(stateInfo.fullPathHash, -1, 0f);
                 animator.enabled = false;
-                darkBackground?.SetActive(false);
+                OverlayAnimator.HideBackdrop(darkBackground);
 
                 solutionPanelAnimator.Close();
             }
@@ -298,13 +298,13 @@ namespace LabScripts
         public void ShowQuestionPanel()
         {
             OverlayAnimator.Show(questionPanel);
-            darkBackground?.SetActive(true);
+            OverlayAnimator.ShowBackdrop(darkBackground);
         }
 
         public void HideQuestionPanel()
         {
             OverlayAnimator.Hide(questionPanel);
-            darkBackground?.SetActive(false);
+            OverlayAnimator.HideBackdrop(darkBackground);
         }
 
         /// <summary>
@@ -386,7 +386,7 @@ namespace LabScripts
             SfxManager.Instance?.PlayHistoryClick();
 
             OverlayAnimator.Show(historyPanel);
-            darkBackground?.SetActive(true);
+            OverlayAnimator.ShowBackdrop(darkBackground);
 
             if (historyPanelController != null)
                 historyPanelController.RefreshHistory();
@@ -396,7 +396,7 @@ namespace LabScripts
         {
             SfxManager.Instance?.PlayButtonClick();
             OverlayAnimator.Hide(historyPanel);
-            darkBackground?.SetActive(false);
+            OverlayAnimator.HideBackdrop(darkBackground);
         }
 
         // ─────────────────────────────────────────────
@@ -415,14 +415,14 @@ namespace LabScripts
 
             SfxManager.Instance?.PlayTreeClick();
             OverlayAnimator.Show(treePanel);
-            darkBackground?.SetActive(true);
+            OverlayAnimator.ShowBackdrop(darkBackground);
         }
 
         public void HideTreePanel()
         {
             SfxManager.Instance?.PlayButtonClick();
             OverlayAnimator.Hide(treePanel);
-            darkBackground?.SetActive(false);
+            OverlayAnimator.HideBackdrop(darkBackground);
         }
 
         // ─────────────────────────────────────────────
@@ -435,7 +435,7 @@ namespace LabScripts
         {
             SfxManager.Instance?.PlayButtonClick();
             OverlayAnimator.Hide(questionErrorPanel);
-            darkBackground?.SetActive(false);
+            OverlayAnimator.HideBackdrop(darkBackground);
         }
 
         // ─────────────────────────────────────────────
@@ -453,7 +453,7 @@ namespace LabScripts
                     : $"Composto X:\n{compoundName}";
 
             OverlayAnimator.Show(questionVictoryPanel);
-            darkBackground?.SetActive(true);
+            OverlayAnimator.ShowBackdrop(darkBackground);
         }
 
         // Fallback caso alguém chame sem nome.
@@ -465,7 +465,7 @@ namespace LabScripts
         public void HideQuestionVictoryPanel()
         {
             OverlayAnimator.Hide(questionVictoryPanel);
-            darkBackground?.SetActive(false);
+            OverlayAnimator.HideBackdrop(darkBackground);
         }
 
         /// <summary>
@@ -475,7 +475,7 @@ namespace LabScripts
         {
             SfxManager.Instance?.PlayButtonClick();
             
-            darkBackground?.SetActive(false);
+            OverlayAnimator.HideBackdrop(darkBackground);
             OverlayAnimator.Hide(questionVictoryPanel, onComplete: () =>
             {
                 _presenter?.OnNextPhaseRequested();
@@ -527,7 +527,7 @@ namespace LabScripts
             SfxManager.Instance?.PlayLose();
 
             OverlayAnimator.Show(defeatPanel, ignoreTimeScale: true);
-            darkBackground?.SetActive(true);
+            OverlayAnimator.ShowBackdrop(darkBackground);
             Time.timeScale = 0f;
         }
 
@@ -539,7 +539,7 @@ namespace LabScripts
             {
                 Time.timeScale = 1f;
             }, ignoreTimeScale: true);
-            darkBackground?.SetActive(false);
+            OverlayAnimator.HideBackdrop(darkBackground);
         }
 
         /// <summary>
@@ -575,7 +575,7 @@ namespace LabScripts
             // ainda consiga processar o primeiro frame. ignoreTimeScale:true garante
             // que a animação rode mesmo com timeScale == 0.
             OverlayAnimator.Show(pauseMenuPanel, ignoreTimeScale: true);
-            darkBackground?.SetActive(true);
+            OverlayAnimator.ShowBackdrop(darkBackground);
             Time.timeScale = 0f;
         }
 
@@ -590,7 +590,7 @@ namespace LabScripts
             // imediatamente; ignoreTimeScale:true mantém a animação de saída fluida.
             Time.timeScale = 1f;
             OverlayAnimator.Hide(pauseMenuPanel, ignoreTimeScale: true);
-            darkBackground?.SetActive(false);
+            OverlayAnimator.HideBackdrop(darkBackground);
         }
 
         /// <summary>
@@ -643,7 +643,7 @@ namespace LabScripts
             OverlayAnimator.HideImmediate(treePanel);
             OverlayAnimator.HideImmediate(infoPanel);
 
-            darkBackground?.SetActive(false);
+            OverlayAnimator.HideBackdropImmediate(darkBackground);
 
             if (victoryCompoundText) victoryCompoundText.text = "Composto X:";
 

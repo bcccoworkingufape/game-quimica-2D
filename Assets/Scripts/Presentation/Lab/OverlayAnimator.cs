@@ -6,6 +6,8 @@ namespace Presentation.Common
 {
     /// <summary>
     /// Generic helper for animating UI overlay panels using LeanTween.
+    /// Por padrão as animações ignoram o Time.timeScale: pausar o jogo no meio de
+    /// uma abertura/fechamento não pode congelar o painel.
     /// </summary>
     public sealed class OverlayAnimator : MonoBehaviour
     {
@@ -51,7 +53,7 @@ namespace Presentation.Common
         public static void Show(
             GameObject panel,
             Action onComplete = null,
-            bool ignoreTimeScale = false
+            bool ignoreTimeScale = true
         )
         {
             if (panel == null)
@@ -157,7 +159,7 @@ namespace Presentation.Common
         public static void Hide(
             GameObject panel,
             Action onComplete = null,
-            bool ignoreTimeScale = false
+            bool ignoreTimeScale = true
         )
         {
             if (panel == null)
@@ -261,6 +263,58 @@ namespace Presentation.Common
             }
 
             panel.SetActive(false);
+        }
+
+        /// <summary>
+        /// Escurece o fundo dos overlays (só fade, sem escala). Bloqueia os toques desde o
+        /// primeiro frame e cancela um fechamento em andamento.
+        /// </summary>
+        public static void ShowBackdrop(GameObject backdrop)
+        {
+            if (backdrop == null) return;
+
+            Warmup();
+            CancelTweens(backdrop);
+
+            var cg = GetOrAddCanvasGroup(backdrop);
+            if (!backdrop.activeSelf) cg.alpha = 0f;
+            cg.blocksRaycasts = true;
+            backdrop.SetActive(true);
+            FadeBackdrop(backdrop, cg, 1f);
+        }
+
+        /// <summary>
+        /// Clareia o fundo junto com a saída do overlay. Os toques continuam bloqueados
+        /// até o fim, para nada atrás dele ser acionado com o painel ainda na tela.
+        /// </summary>
+        public static void HideBackdrop(GameObject backdrop)
+        {
+            if (backdrop == null || !backdrop.activeSelf) return;
+
+            Warmup();
+            CancelTweens(backdrop);
+            FadeBackdrop(backdrop, GetOrAddCanvasGroup(backdrop), 0f)
+                .setOnComplete(() =>
+                {
+                    if (backdrop != null) backdrop.SetActive(false);
+                });
+        }
+
+        public static void HideBackdropImmediate(GameObject backdrop)
+        {
+            if (backdrop == null) return;
+
+            Warmup();
+            CancelTweens(backdrop);
+            backdrop.SetActive(false);
+        }
+
+        private static LTDescr FadeBackdrop(GameObject backdrop, CanvasGroup cg, float to)
+        {
+            return LeanTween
+                .value(backdrop, cg.alpha, to, Config.Duration)
+                .setIgnoreTimeScale(true)
+                .setOnUpdate((float a) => { if (cg != null) cg.alpha = a; });
         }
 
         private static void CancelTweens(GameObject panel)
