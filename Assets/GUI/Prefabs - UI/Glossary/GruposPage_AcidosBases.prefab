@@ -1048,8 +1048,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Sol\xFAveis em NaOH e NaHCO<sub>3</sub>. \xC1cidos carbox\xEDlicos longos,
-    beta-dicetonas e fen\xF3is eletrof\xEDlicos.\n<b>Ex.:</b> \xC1cido oleico (l\xEDquido)."
+  m_text: "Sol\xFAveis em NaOH e NaHCO<sub>3</sub>. \xC1cidos carbox\xEDlicos de
+    cadeias longas, beta-dicetonas e fen\xF3is eletrof\xEDlicos.\n<b>Ex.:</b> \xC1cido
+    oleico (l\xEDquido)."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 745e9d7dd48726f48bf2a3ad22552048, type: 2}
   m_sharedMaterial: {fileID: -5749240162441900614, guid: 745e9d7dd48726f48bf2a3ad22552048, type: 2}

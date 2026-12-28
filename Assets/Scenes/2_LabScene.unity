@@ -2854,11 +2854,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6757362539642898559, guid: 14a822e46ee9db346bd0cf9ba70169d4, type: 3}
   m_PrefabInstance: {fileID: 342775305}
   m_PrefabAsset: {fileID: 0}
---- !u!224 &342775308 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 1156345537817762970, guid: 14a822e46ee9db346bd0cf9ba70169d4, type: 3}
-  m_PrefabInstance: {fileID: 342775305}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &342775309 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4058025294548850353, guid: 14a822e46ee9db346bd0cf9ba70169d4, type: 3}
@@ -14846,8 +14841,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Laborat\xF3rio"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e9ff60bd2900e9c4faaa8e2f9944eb74, type: 2}
+  m_sharedMaterial: {fileID: 4439226228655720011, guid: e9ff60bd2900e9c4faaa8e2f9944eb74, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -17057,11 +17052,6 @@ PrefabInstance:
       addedObject: {fileID: 146192049}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 14a822e46ee9db346bd0cf9ba70169d4, type: 3}
---- !u!224 &1910851787 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 1156345537817762970, guid: 14a822e46ee9db346bd0cf9ba70169d4, type: 3}
-  m_PrefabInstance: {fileID: 1910851786}
-  m_PrefabAsset: {fileID: 0}
 --- !u!224 &1910851788 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6757362539642898559, guid: 14a822e46ee9db346bd0cf9ba70169d4, type: 3}
@@ -18761,7 +18751,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7391229120951486657, guid: 5a5b81ef2a7d41d40b18980159350dd6, type: 3}
       propertyPath: m_text
-      value: "Grupos\nSol\xFAveis"
+      value: 'Grupos de
+
+        Solubilidade'
       objectReference: {fileID: 0}
     - target: {fileID: 7391229120951486657, guid: 5a5b81ef2a7d41d40b18980159350dd6, type: 3}
       propertyPath: m_fontSize

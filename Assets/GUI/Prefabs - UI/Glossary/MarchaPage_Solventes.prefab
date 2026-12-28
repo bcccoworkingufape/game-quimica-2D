@@ -839,9 +839,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Mistura aquosa com \xE1cido, base ou indicador que reage com fun\xE7\xF5es
-    org\xE2nicas espec\xEDficas.\n<b>No jogo:</b> NaOH 5%, NaHCO<sub>3</sub> 5%,
-    HCl 5%, H<sub>2</sub>SO<sub>4</sub> 96%, H<sub>3</sub>PO<sub>4</sub> 85% e Tornassol."
+  m_text: "Mistura aquosa com \xE1cido, base ou indicador \xE1cido-base que reage
+    com fun\xE7\xF5es org\xE2nicas espec\xEDficas.\n<b>No jogo:</b> NaOH 5%, NaHCO<sub>3</sub>
+    5%, HCl 5%, H<sub>2</sub>SO<sub>4</sub> 96%, H<sub>3</sub>PO<sub>4</sub> 85%
+    e Tornassol."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 745e9d7dd48726f48bf2a3ad22552048, type: 2}
   m_sharedMaterial: {fileID: -5749240162441900614, guid: 745e9d7dd48726f48bf2a3ad22552048, type: 2}

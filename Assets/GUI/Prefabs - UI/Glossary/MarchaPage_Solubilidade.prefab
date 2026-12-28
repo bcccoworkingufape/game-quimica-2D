@@ -65,8 +65,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "O soluto se dissolve completamente no solvente, formando uma <b>\xFAnica
-    fase</b> uniforme."
+  m_text: "O soluto se dissolve completamente no solvente/solu\xE7\xE3o, formando
+    uma <b>\xFAnica fase</b> uniforme."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 745e9d7dd48726f48bf2a3ad22552048, type: 2}
   m_sharedMaterial: {fileID: -5749240162441900614, guid: 745e9d7dd48726f48bf2a3ad22552048, type: 2}
@@ -982,7 +982,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "\xC9 um procedimento anal\xEDtico experimental que testa a capacidade
-    de um <b>soluto</b> (s\xF3lido ou l\xEDquido) se dissolver em um <b>solvente</b>
+    da <b>amostra desconhecida</b> (s\xF3lida ou l\xEDquida) se dissolver em um <b>solvente/solu\xE7\xE3o</b>
     espec\xEDfico."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 745e9d7dd48726f48bf2a3ad22552048, type: 2}
