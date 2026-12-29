@@ -78,9 +78,6 @@ namespace LabScripts
         [Header("Animator Controller")]
         [SerializeField] private Animator animator;
 
-        [Header("Painel de Informações")]
-        public GameObject infoPanel;
-
         [Header("Tutorial guiado")]
         [SerializeField] private Presentation.Tutorial.TutorialController tutorialController;
 
@@ -120,7 +117,7 @@ namespace LabScripts
             _panels = new LabPanelsView(
                 solutionAnimationPanel,
                  questionPanel, historyPanel, treePanel,
-                pauseMenuPanel, questionErrorPanel, questionVictoryPanel, defeatPanel, infoPanel);
+                pauseMenuPanel, questionErrorPanel, questionVictoryPanel, defeatPanel);
 
             _presenter = new LabPresenter(this);
         }
@@ -143,33 +140,14 @@ namespace LabScripts
 
             HideAllPanels();
 
-            yield return null;
-            ShowInfoPanel();
-
             // Sincronização de dificuldade/vidas/progresso é responsabilidade
             // do LabPresenter (executada em Initialize via OnEnable).
 
             RefreshMusicToggleVisual();
             RefreshSfxToggleVisual();
-        }
 
-        // ─────────────────────────────────────────────
-        // Painel de Informações (overlay inicial)
-        // ─────────────────────────────────────────────
-
-        public void ShowInfoPanel()
-        {
-            OverlayAnimator.Show(infoPanel);
-        }
-
-        /// <summary>
-        /// Chamado pelo botão "Entendi!" no painel de informações.
-        /// </summary>
-        public void HideInfoPanel()
-        {
-            SfxManager.Instance?.PlayButtonClick();
-            OverlayAnimator.Hide(infoPanel);
-            // Na primeira vez que o jogador chega aqui, o tutorial guiado começa.
+            // Espera um frame: o tutorial depende da questão sorteada no Start do QuestionFlowPresenter.
+            yield return null;
             tutorialController?.TryAutoStart();
         }
 
@@ -641,7 +619,6 @@ namespace LabScripts
             OverlayAnimator.HideImmediate(defeatPanel);
             OverlayAnimator.HideImmediate(historyPanel);
             OverlayAnimator.HideImmediate(treePanel);
-            OverlayAnimator.HideImmediate(infoPanel);
 
             OverlayAnimator.HideBackdropImmediate(darkBackground);
 

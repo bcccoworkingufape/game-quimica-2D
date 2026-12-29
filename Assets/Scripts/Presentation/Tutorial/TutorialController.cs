@@ -157,7 +157,7 @@ namespace Presentation.Tutorial
 
         // ───────────── API pública ─────────────
 
-        /// <summary>Chamado quando o painel de informações inicial fecha: só abre na primeira vez.</summary>
+        /// <summary>Chamado quando a cena do laboratório inicia: só abre na primeira vez.</summary>
         public void TryAutoStart()
         {
             if (TutorialProgress.IsCompleted || IsRunning) return;
@@ -169,8 +169,6 @@ namespace Presentation.Tutorial
         {
             if (IsRunning) return;
             lab?.ResumeGame();
-            // O painel inicial pode ainda estar aberto atrás da pausa e cobriria os alvos.
-            if (lab != null) OverlayAnimator.Hide(lab.infoPanel);
             Begin();
         }
 
@@ -237,7 +235,7 @@ namespace Presentation.Tutorial
 
         private IEnumerator Run(List<Step> steps)
         {
-            // dá tempo para a animação de fechar o painel de informações
+            // dá tempo para a transição de cena ou a animação de fechar a pausa
             view.BlockEverything();
             yield return new WaitForSecondsRealtime(0.5f);
 
