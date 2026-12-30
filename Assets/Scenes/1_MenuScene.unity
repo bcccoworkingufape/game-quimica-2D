@@ -2199,6 +2199,10 @@ PrefabInstance:
       value: -300
       objectReference: {fileID: 0}
     - target: {fileID: 4790449005435656900, guid: 1b76ad208961a684ea60109fdf514bb7, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -4652961743154475941, guid: 82b1d49c4ec787d4e98e6ee31e613504, type: 3}
+    - target: {fileID: 4790449005435656900, guid: 1b76ad208961a684ea60109fdf514bb7, type: 3}
       propertyPath: m_PreserveAspect
       value: 1
       objectReference: {fileID: 0}
@@ -3080,6 +3084,10 @@ MonoBehaviour:
   win: {fileID: 0}
   lose: {fileID: 0}
   bottleFill: {fileID: 8300000, guid: 9e23236814ed6d7489b3bdb54bd82b2e, type: 3}
+  glossaryOpen: {fileID: 0}
+  glossaryClose: {fileID: 0}
+  glossaryTab: {fileID: 0}
+  glossaryPage: {fileID: 0}
 --- !u!82 &973328784
 AudioSource:
   m_ObjectHideFlags: 0
@@ -4049,6 +4057,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1765436483}
     m_Modifications:
+    - target: {fileID: 1026308304077074883, guid: 61248d885038c224490cc01e4da9ad1f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 5951656139127759251, guid: 30476439e5bf1794aa749b7827c2b63b, type: 3}
     - target: {fileID: 1026308304077074883, guid: 61248d885038c224490cc01e4da9ad1f, type: 3}
       propertyPath: m_PreserveAspect
       value: 1

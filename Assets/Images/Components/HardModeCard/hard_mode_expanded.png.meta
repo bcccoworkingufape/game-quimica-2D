@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e8e467671924ce34a9c8485a66bbd7c5
+guid: 30476439e5bf1794aa749b7827c2b63b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 9020425417711762365
-    second: hard_mode_expanded_0
+      213: 5951656139127759251
+    second: hard_mode_expanded 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     buildTarget: Android
     maxTextureSize: 4096
     resizeAlgorithm: 0
-    textureFormat: 48
+    textureFormat: 50
     textureCompression: 1
     compressionQuality: 100
     crunchedCompression: 0
@@ -126,7 +126,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: hard_mode_expanded_0
+      name: hard_mode_expanded 1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dbb3d99002dfe2d70800000000000000
-      internalID: 9020425417711762365
+      spriteID: 391abfda9b7889250800000000000000
+      internalID: 5951656139127759251
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      hard_mode_expanded_0: 9020425417711762365
+      hard_mode_expanded 1_0: 5951656139127759251
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
