@@ -7,7 +7,6 @@ namespace Core.Audio
     [RequireComponent(typeof(AudioSource))]
     public class MusicManager : MonoBehaviour
     {
-        private const string MusicEnabledKey = "music_enabled";
         private const string DefaultMusicResourcePath = "Audio/Music/curious_alchemist";
 
         public static MusicManager Instance { get; private set; }
@@ -28,6 +27,10 @@ namespace Core.Audio
 
         private AudioSource _audioSource;
         private Coroutine _fadeCoroutine;
+
+        // Vale só enquanto o jogo está aberto: a música sempre começa ativa.
+        // Não é salva em PlayerPrefs de propósito, pois o backup do Android
+        // pode restaurar a preferência "silenciada" mesmo após reinstalar.
         private bool _isMusicEnabled = true;
 
         public float CurrentVolume => _audioSource != null ? _audioSource.volume : 0f;
@@ -46,7 +49,6 @@ namespace Core.Audio
 
             _audioSource = GetComponent<AudioSource>();
             ConfigureAudioSource();
-            LoadPreferences();
             LoadDefaultClipsIfNeeded();
         }
 
@@ -295,7 +297,6 @@ namespace Core.Audio
         public void EnableMusic()
         {
             _isMusicEnabled = true;
-            SavePreferences();
 
             if (_audioSource != null && _audioSource.clip != null)
                 FadeTo(defaultVolume, defaultFadeInDuration);
@@ -304,7 +305,6 @@ namespace Core.Audio
         public void DisableMusic()
         {
             _isMusicEnabled = false;
-            SavePreferences();
             StopMusic(true);
         }
 
@@ -325,17 +325,6 @@ namespace Core.Audio
 
             if (_audioSource != null && _audioSource.isPlaying)
                 _audioSource.volume = defaultVolume;
-        }
-
-        private void LoadPreferences()
-        {
-            _isMusicEnabled = PlayerPrefs.GetInt(MusicEnabledKey, 1) == 1;
-        }
-
-        private void SavePreferences()
-        {
-            PlayerPrefs.SetInt(MusicEnabledKey, _isMusicEnabled ? 1 : 0);
-            PlayerPrefs.Save();
         }
     }
 }
