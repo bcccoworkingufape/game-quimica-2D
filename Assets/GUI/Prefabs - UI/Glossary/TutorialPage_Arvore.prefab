@@ -1388,7 +1388,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "Com os testes necess\xE1rios, voc\xEA chega a um grupo de solubilidade
-    como conclus\xE3o. Para mais detalhes, acesse o marcador <b>Grupos</b> no gloss\xE1rio."
+    como conclus\xE3o. Para mais detalhes, acesse o marcador <b>Grupos de Solubilidade</b> no gloss\xE1rio."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 745e9d7dd48726f48bf2a3ad22552048, type: 2}
   m_sharedMaterial: {fileID: -5749240162441900614, guid: 745e9d7dd48726f48bf2a3ad22552048, type: 2}

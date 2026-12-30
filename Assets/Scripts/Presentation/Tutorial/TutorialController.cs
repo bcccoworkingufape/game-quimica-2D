@@ -95,7 +95,7 @@ namespace Presentation.Tutorial
         [SerializeField] private RectTransform glossaryBook;
         [SerializeField] private RectTransform glossaryGroupsTab;
         [SerializeField] private RectTransform glossaryCloseButton;
-        [Tooltip("Índice da aba 'Grupos Solúveis' no glossário.")]
+        [Tooltip("Índice da aba 'Grupos de Solubilidade' no glossário.")]
         [SerializeField] private int glossaryGroupsTabIndex = 2;
 
         [Header("Alvos - quiz")]
@@ -706,7 +706,7 @@ namespace Presentation.Tutorial
             steps.Add(new Step
             {
                 Kind = StepKind.Click,
-                Text = () => "Toque na aba <b>Grupos Solúveis</b>.",
+                Text = () => "Toque na aba <b>Grupos de Solubilidade</b>.",
                 Targets = () => T(glossaryGroupsTab),
                 Done = () => glossary != null && glossary.CurrentTab == glossaryGroupsTabIndex,
                 Placement = BubblePlacement.Bottom,
